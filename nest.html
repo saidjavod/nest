@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BurgerNest - Premium Restaurant</title>
+    <link rel="icon" href="image.png" type="image/png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      :root {
+        --primary-color: #ff6b35;
+        --secondary-color: #f7931e;
+        --dark-bg: #0f0f0f;
+        --card-bg: #1a1a1a;
+        --text-light: #e8e8e8;
+        --text-muted: #a0a0a0;
+        --accent: #ffd700;
+        --shadow: 0 20px 60px rgba(255, 107, 53, 0.3);
+        --shadow-3d: 0 30px 80px rgba(0, 0, 0, 0.8);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+        color: var(--text-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ============ NAVBAR ============ */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(15, 15, 15, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1.2rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 8px 32px rgba(255, 107, 53, 0.15);
+        border-bottom: 2px solid var(--primary-color);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 900;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        letter-spacing: 1px;
+        margin-left: 20px;
+        -webkit-user-select: none; /* Chrome, Safari, Opera */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE/Edge */
+        user-select: none; /* Standart */
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+        -webkit-user-select: none; /* Chrome, Safari, Opera */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE/Edge */
+        user-select: none; /* Standart */
+      }
+
+      .nav-menu a {
+        color: var(--text-light);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 1rem;
+      }
+
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        transition: width 0.3s ease;
+      }
+
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+
+      .nav-menu a:hover {
+        color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 0.5rem;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--primary-color);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(10px, 10px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(8px, -8px);
+      }
+
+      .nav-right {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        transition: all 0.3s ease;
+      }
+
+      .cart-icon:hover {
+        transform: scale(1.15);
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--secondary-color);
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .nav-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+      }
+
+      .nav-btn:active {
+        transform: translateY(-1px);
+      }
+
+      /* ============ HERO SECTION ============ */
+      .hero {
+        margin-top: 80px;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 107, 53, 0.2) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+      }
+
+      .hero-content {
+        flex: 1;
+        z-index: 10;
+        max-width: 600px;
+        padding-left: 30px;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+        letter-spacing: 2px;
+        -webkit-user-select: none; /* Chrome, Safari, Opera */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE/Edge */
+        user-select: none; /* Standart */
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        line-height: 1.8;
+        -webkit-user-select: none; /* Chrome, Safari, Opera */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE/Edge */
+        user-select: none; /* Standart */
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 25px 50px rgba(255, 107, 53, 0.5);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 107, 53, 0.1);
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 107, 53, 0.2);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+      }
+
+      .btn:active {
+        transform: translateY(-2px);
+      }
+
+      .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1200px;
+      }
+
+      .burger-3d {
+        width: 300px;
+        height: 300px;
+        background: linear-gradient(
+          135deg,
+          var(--secondary-color),
+          var(--primary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8rem;
+        animation: rotate3d 6s ease-in-out infinite;
+        box-shadow: var(--shadow-3d);
+        position: relative;
+        /* cursor: pointer; */
+      }
+
+      .burger-3d::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        border-radius: 50%;
+      }
+
+      @keyframes rotate3d {
+        0%,
+        100% {
+          transform: rotateX(20deg) rotateY(0deg) rotateZ(0deg);
+        }
+        50% {
+          transform: rotateX(20deg) rotateY(180deg) rotateZ(10deg);
+        }
+      }
+
+      /* ============ MENU SECTION ============ */
+      .menu {
+        padding: 6rem 2rem;
+        position: relative;
+        z-index: 5;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 4rem;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .menu-card {
+        background: linear-gradient(
+          135deg,
+          var(--card-bg),
+          rgba(255, 107, 53, 0.1)
+        );
+        border: 1px solid rgba(255, 107, 53, 0.3);
+        border-radius: 20px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+                        -webkit-user-select: none; /* Chrome, Safari, Opera */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE/Edge */
+        user-select: none; /* Standart */
+      }
+
+      .menu-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 215, 0, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .menu-card:hover::before {
+        left: 100%;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-15px) scale(1.05);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 53, 0.15),
+          rgba(255, 107, 53, 0.2)
+        );
+        box-shadow: 0 30px 60px rgba(255, 107, 53, 0.4);
+        border-color: var(--primary-color);
+      }
+
+      .menu-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 5px 15px rgba(255, 107, 53, 0.3));
+      }
+
+      .menu-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--accent);
+      }
+
+      .menu-card p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-bottom: 1.2rem;
+        line-height: 1.6;
+      }
+
+      .price {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--secondary-color);
+        margin-bottom: 1rem;
+      }
+
+      .add-to-cart {
+        width: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        border: none;
+        padding: 0.8rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .add-to-cart:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+      }
+
+      .add-to-cart:active {
+        transform: translateY(-1px);
+      }
+
+      /* ============ FEATURES SECTION ============ */
+      .features {
+        padding: 6rem 2rem;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 107, 53, 0.05) 0%,
+          transparent 100%
+        );
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .feature-box {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 53, 0.1),
+          rgba(247, 147, 30, 0.1)
+        );
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid rgba(255, 107, 53, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .feature-box:hover {
+        transform: translateY(-10px);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 53, 0.15),
+          rgba(247, 147, 30, 0.15)
+        );
+        box-shadow: 0 20px 50px rgba(255, 107, 53, 0.25);
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 5px 10px rgba(255, 107, 53, 0.3));
+      }
+
+      .feature-box h4 {
+        font-size: 1.3rem;
+        margin-bottom: 0.8rem;
+        color: var(--accent);
+      }
+
+      .feature-box p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      /* ============ CART MODAL ============ */
+      .cart-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 2000;
+        justify-content: flex-end;
+        animation: slideIn 0.3s ease;
+      }
+
+      .cart-modal.active {
+        display: flex;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .cart-content {
+        background: linear-gradient(
+          135deg,
+          var(--card-bg),
+          rgba(255, 107, 53, 0.1)
+        );
+        width: 100%;
+        max-width: 500px;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        border-left: 2px solid var(--primary-color);
+        animation: slideInRight 0.3s ease;
+      }
+
+      @keyframes slideInRight {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .cart-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .cart-header h2 {
+        color: var(--accent);
+        font-size: 1.5rem;
+      }
+
+      .close-cart {
+        background: none;
+        border: none;
+        color: var(--primary-color);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .close-cart:hover {
+        transform: scale(1.2);
+      }
+
+      .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1.5rem;
+      }
+
+      .cart-item {
+        background: rgba(255, 107, 53, 0.1);
+        border: 1px solid rgba(255, 107, 53, 0.2);
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .cart-item-info h4 {
+        color: var(--accent);
+        margin-bottom: 0.3rem;
+      }
+
+      .cart-item-info p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .cart-item-price {
+        color: var(--secondary-color);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      .item-controls {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .qty-btn {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 700;
+      }
+
+      .qty-btn:hover {
+        background: var(--secondary-color);
+        transform: scale(1.1);
+      }
+
+      .qty-display {
+        color: var(--text-light);
+        font-weight: 700;
+        min-width: 20px;
+        text-align: center;
+      }
+
+      .remove-item {
+        background: rgba(255, 107, 53, 0.3);
+        border: none;
+        color: var(--primary-color);
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1.3em;
+      }
+
+      .remove-item:hover {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      .empty-cart {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      .empty-cart i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+      }
+
+      .cart-footer {
+        border-top: 1px solid rgba(255, 107, 53, 0.3);
+        padding: 1.5rem;
+      }
+
+      .cart-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+      }
+
+      .cart-summary-label {
+        color: var(--text-muted);
+      }
+
+      .cart-summary-value {
+        color: var(--secondary-color);
+        font-weight: 700;
+      }
+
+      .checkout-btn {
+        width: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+      }
+
+      .checkout-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+      }
+
+      .checkout-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* ============ FOOTER ============ */
+      footer {
+        background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.5));
+        border-top: 1px solid rgba(255, 107, 53, 0.2);
+        padding: 3rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h5 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin: 0.5rem 0;
+        transition: all 0.3s ease;
+      }
+
+      .footer-section ul li a {
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+
+      .footer-section ul li a:hover {
+        color: var(--primary-color);
+        transform: translateX(5px);
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .social-icons a {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 107, 53, 0.1);
+        border: 2px solid var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .social-icons a:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-5px) scale(1.1);
+        box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 107, 53, 0.2);
+        padding-top: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          top: 70px;
+          flex-direction: column;
+          background: rgba(15, 15, 15, 0.98);
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          gap: 0;
+          padding: 2rem 0;
+          border-top: 2px solid var(--primary-color);
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .nav-menu a {
+          padding: 1rem;
+        }
+
+        .hero {
+          flex-direction: column;
+          padding: 2rem 1rem;
+          margin-top: 70px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-image {
+          margin-top: 2rem;
+        }
+
+        .burger-3d {
+          width: 200px;
+          height: 200px;
+          font-size: 5rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          justify-content: center;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+        }
+
+        .menu-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .hero::before {
+          width: 300px;
+          height: 300px;
+          right: -50%;
+        }
+
+        .cart-content {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        nav {
+          padding: 1rem;
+        }
+
+        .logo {
+          font-size: 1.3rem;
+          margin-left: 0px;
+        }
+
+        .nav-btn {
+          padding: 0.6rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="logo"><i class="fas fa-burger"></i> BurgerNest</div>
+      <ul class="nav-menu">
+        <li style="margin-top: 15px"><a href="#home">Home</a></li>
+        <li style="margin-top: 15px"><a href="#menu">Menu</a></li>
+        <li style="margin-top: 15px"><a href="#features">Features</a></li>
+        <li style="margin-top: 15px"><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-icon" id="cartIcon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <button class="nav-btn" onclick="scrollToMenu()">Order</button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="close-cart" id="closeCart">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Your cart is empty</p>
+          </div>
+        </div>
+        <div class="cart-footer">
+          <div class="cart-summary">
+            <span class="cart-summary-label">Total:</span>
+            <span class="cart-summary-value" id="cartTotal">$0.00</span>
+          </div>
+          <button class="checkout-btn" id="checkoutBtn" disabled>
+            Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Premium Burgers Crafted to Perfection</h1>
+        <p>
+          Indulge in our handcrafted burgers made with the finest ingredients
+          and passion. Every bite is a journey of flavor and excellence.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToMenu()">
+            <i class="fas fa-utensils"></i> Explore Menu
+          </button>
+          <button class="btn btn-secondary" onclick="contactUs()">
+            <i class="fas fa-phone"></i> Contact Us
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="burger-3d">
+          <!-- <i style="color: white" class="fa-solid fa-burger"></i> -->
+           <img style="width: 120px; height: 120px;" src="./image.png" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu" id="menu">
+      <h2 class="section-title">Our Signature Burgers</h2>
+      <p class="section-subtitle">
+        Handcrafted with premium ingredients and passion
+      </p>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+      <h2 class="section-title">Why Choose BurgerNest?</h2>
+      <p class="section-subtitle">Excellence in every aspect</p>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+          <h4>100% Fresh Ingredients</h4>
+          <p>
+            We source only the finest, freshest ingredients from trusted local
+            suppliers
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-fast-forward"></i></div>
+          <h4>Quick Delivery</h4>
+          <p>
+            Get your order delivered hot and fresh within 30 minutes guarantee
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-award"></i></div>
+          <h4>Award Winning</h4>
+          <p>Multiple awards for taste, quality, and customer satisfaction</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-users"></i></div>
+          <h4>Expert Chefs</h4>
+          <p>
+            Our team of experienced chefs craft every burger with passion and
+            precision
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-heart"></i></div>
+          <h4>Customizable</h4>
+          <p>Create your perfect burger with unlimited customization options</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-globe"></i></div>
+          <h4>Online Ordering</h4>
+          <p>
+            Easy ordering system with multiple payment options and real-time
+            tracking
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h5><i class="fas fa-map-marker-alt"></i> Location</h5>
+          <p>123 Burger Street<br />New York, NY 10001</p>
+          <p style="margin-top: 1rem; font-size: 0.9rem">
+            <i class="fas fa-phone"></i> (555) 123-4567<br />
+            <i class="fas fa-envelope"></i> info@burgernest.com
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h5><i class="fas fa-clock"></i> Hours</h5>
+          <ul>
+            <li>Monday - Thursday: 11am - 10pm</li>
+            <li>Friday - Saturday: 11am - 12am</li>
+            <li>Sunday: 12pm - 10pm</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h5><i class="fas fa-link"></i> Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#features">Features</a></li>
+            <li>
+              <a href="#" onclick="privacyPolicy(); return false;"
+                >Privacy Policy</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h5><i class="fas fa-share-alt"></i> Follow Us</h5>
+          <div class="social-icons">
+            <a
+              href="https://www.facebook.com/"
+              title="Facebook"
+              target="_blank"
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/rm_editz09/?hl=en"
+              title="Instagram"
+              target="_blank"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="http://x.com" target="_blank" title="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a
+              href="https://www.youtube.com/@saidjavodAnvarov"
+              target="_blank"
+              title="YouTube"
+            >
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 BurgerNest. All rights reserved. | Made with
+          <i class="fas fa-heart" style="color: var(--primary-color)"></i>
+        </p>
+
+        <a
+          href="#home"
+          style="
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+          "
+        >
+          Back to Top <i class="fas fa-arrow-up"></i>
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      const burgers = [
+        {
+          id: 1,
+          name: "The Inferno",
+          icon: "fa-fire",
+          description:
+            "Spicy jalapeños, ghost pepper mayo, crispy bacon, and pepper jack cheese",
+          price: 14.99,
+        },
+        {
+          id: 2,
+          name: "The Royal",
+          icon: "fa-crown",
+          description:
+            "Premium beef patty, truffle aioli, caramelized onions, gorgonzola cheese, arugula",
+          price: 16.99,
+        },
+        {
+          id: 3,
+          name: "Green Heaven",
+          icon: "fa-leaf",
+          description:
+            "Plant-based patty, avocado, fresh lettuce, tomato, cucumber, and vegan mayo",
+          price: 13.99,
+        },
+        {
+          id: 4,
+          name: "Bacon Paradise",
+          icon: "fa-bacon",
+          description:
+            "Double beef patty, crispy bacon, cheddar cheese, onion rings, and BBQ sauce",
+          price: 15.99,
+        },
+        {
+          id: 5,
+          name: "Cheese Dream",
+          icon: "fa-cheese",
+          description:
+            "Triple cheese blend, crispy lettuce, tomato, pickles, and special sauce",
+          price: 12.99,
+        },
+        {
+          id: 6,
+          name: "Ocean Delight",
+          icon: "fa-shrimp",
+          description:
+            "Crispy fish patty, tartar sauce, coleslaw, pickles, and lettuce on sesame bun",
+          price: 13.99,
+        },
+      ];
+
+      let cart = [];
+
+      function renderMenu() {
+        const menuGrid = document.getElementById("menuGrid");
+        menuGrid.innerHTML = burgers
+          .map(
+            (burger) => `
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas ${
+                      burger.icon
+                    }"></i></div>
+                    <h3>${burger.name}</h3>
+                    <p>${burger.description}</p>
+                    <div class="price">$${burger.price.toFixed(2)}</div>
+                    <button class="add-to-cart" onclick="addToCart(${
+                      burger.id
+                    })">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function addToCart(burgerId) {
+        const burger = burgers.find((b) => b.id === burgerId);
+        const existingItem = cart.find((item) => item.id === burgerId);
+
+        if (existingItem) {
+          existingItem.quantity++;
+        } else {
+          cart.push({ ...burger, quantity: 1 });
+        }
+
+        updateCart();
+      }
+
+      function removeFromCart(burgerId) {
+        cart = cart.filter((item) => item.id !== burgerId);
+        updateCart();
+      }
+
+      function updateQuantity(burgerId, change) {
+        const item = cart.find((item) => item.id === burgerId);
+        if (item) {
+          item.quantity += change;
+          if (item.quantity <= 0) {
+            removeFromCart(burgerId);
+          } else {
+            updateCart();
+          }
+        }
+      }
+
+      function updateCart() {
+        const cartCount = document.getElementById("cartCount");
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+        const checkoutBtn = document.getElementById("checkoutBtn");
+
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+          cartTotal.textContent = "$0.00";
+          checkoutBtn.disabled = true;
+        } else {
+          cartItems.innerHTML = cart
+            .map(
+              (item) => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price.toFixed(2)} each</p>
+                        </div>
+                        <div class="item-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${
+                              item.id
+                            }, -1)">-</button>
+                            <span class="qty-display">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${
+                              item.id
+                            }, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${
+                              item.id
+                            })">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="cart-item-price">$${(
+                          item.price * item.quantity
+                        ).toFixed(2)}</div>
+                    </div>
+                `
+            )
+            .join("");
+
+          const total = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+          );
+          cartTotal.textContent = "$" + total.toFixed(2);
+          checkoutBtn.disabled = false;
+        }
+      }
+
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+      const cartIcon = document.getElementById("cartIcon");
+      const cartModal = document.getElementById("cartModal");
+      const closeCart = document.getElementById("closeCart");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+      });
+
+      cartIcon.addEventListener("click", () => {
+        cartModal.classList.add("active");
+      });
+
+      closeCart.addEventListener("click", () => {
+        cartModal.classList.remove("active");
+      });
+
+      cartModal.addEventListener("click", (e) => {
+        if (e.target === cartModal) {
+          cartModal.classList.remove("active");
+        }
+      });
+
+      checkoutBtn.addEventListener("click", () => {
+        if (cart.length > 0) {
+          const total = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+          );
+          const itemsList = cart
+            .map((item) => `${item.name} x${item.quantity}`)
+            .join("\n");
+          console.log(
+            `Order placed:\n${itemsList}\nTotal: $${total.toFixed(2)}`
+          );
+          cart = [];
+          updateCart();
+          cartModal.classList.remove("active");
+        }
+      });
+
+      const navLinks = document.querySelectorAll(".nav-menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          navMenu.classList.remove("active");
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("nav")) {
+          hamburger.classList.remove("active");
+          navMenu.classList.remove("active");
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector("nav");
+        if (window.scrollY > 100) {
+          nav.style.background = "rgba(15, 15, 15, 0.98)";
+          nav.style.boxShadow = "0 8px 32px rgba(255, 107, 53, 0.25)";
+        } else {
+          nav.style.background = "rgba(15, 15, 15, 0.95)";
+          nav.style.boxShadow = "0 8px 32px rgba(255, 107, 53, 0.15)";
+        }
+      });
+
+      function scrollToMenu() {
+        document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+      }
+
+      function contactUs() {
+        const phone = "(555) 123-4567";
+        const email = "info@burgernest.com";
+        console.log(`Contact us:\nPhone: ${phone}\nEmail: ${email}`);
+      }
+
+      function privacyPolicy() {
+        console.log("Privacy Policy");
+      }
+
+      function socialMedia(platform) {
+        console.log(`Follow us on ${platform}`);
+      }
+
+      renderMenu();
+    </script>
+  </body>
+</html>
